@@ -5,10 +5,9 @@ from frappe import _
 
 
 def get_base_url():
-	url = "https://frappecloud.com"
-	if frappe.conf.developer_mode and frappe.conf.get("fc_base_url"):
-		url = frappe.conf.get("fc_base_url")
-	return url
+	# Our sites run on our own Press, so billing calls go there and not to Frappe Cloud.
+	# Upstream reads fc_base_url only in developer mode, which production can't use.
+	return frappe.conf.get("fc_base_url") or "https://rukn.sh"
 
 
 def get_site_login_url():
