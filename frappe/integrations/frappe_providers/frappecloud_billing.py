@@ -5,10 +5,8 @@ from frappe import _
 
 
 def get_base_url():
-	url = "https://frappecloud.com"
-	if frappe.conf.developer_mode and frappe.conf.get("fc_base_url"):
-		url = frappe.conf.get("fc_base_url")
-	return url
+	# A self-hosted Press sets fc_base_url so its sites call it instead of Frappe Cloud.
+	return frappe.conf.get("fc_base_url") or "https://frappecloud.com"
 
 
 def get_site_login_url():
